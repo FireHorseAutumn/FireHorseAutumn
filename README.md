@@ -1,6 +1,6 @@
 # Ian George
 
-C++/CUDA systems: LLM inference, numerical kernels, and correctness and
+CPU, GPU juicing, LLM inference, numerical kernels, and correctness and
 performance validation.
 
 ## Selected upstream work
