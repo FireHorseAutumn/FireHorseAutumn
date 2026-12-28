@@ -1,7 +1,9 @@
 # Ian George
 
-C++/CUDA systems: LLM inference, numerical kernels, and independent correctness
-and performance validation.
+C++/CUDA systems engineer working on LLM inference, CPU/GPU numerical kernels,
+and chip simulation. Current work includes exact multi-chip functional models,
+QEMU user-mode host integration, and upstream vLLM and cwen contributions.
+Independent oracles and reproducible win/loss evidence gate the claims.
 
 ## Selected upstream work
 
@@ -14,14 +16,27 @@ and performance validation.
   blocking shared-mapping invariant and [approved after verifying the
   fix](https://github.com/vllm-project/vllm/pull/66464#pullrequestreview-6176867288).
   The PR is open.
-- **Open vLLM PRs:** [#67705](https://github.com/vllm-project/vllm/pull/67705)
-  avoids an unused GPTQ reconstruction workspace.
-  [#68792](https://github.com/vllm-project/vllm/pull/68792) and
+- **Open vLLM PRs:** [#68792](https://github.com/vllm-project/vllm/pull/68792) and
   [#68803](https://github.com/vllm-project/vllm/pull/68803) handle zero-token
   static FP8 RMSNorm and SwigluOAI activation.
-- **cwen:** AVX-512 Q6_K PRs [#1](https://github.com/maci0/cwen/pull/1) and
-  [#2](https://github.com/maci0/cwen/pull/2): single-column and B=2..8
-  kernels. Both are merged upstream.
+- **Closed vLLM PRs:** [#66914](https://github.com/vllm-project/vllm/pull/66914),
+  [#67794](https://github.com/vllm-project/vllm/pull/67794),
+  [#67795](https://github.com/vllm-project/vllm/pull/67795), and
+  [#67705](https://github.com/vllm-project/vllm/pull/67705) were closed without
+  merging. Merged [#73517](https://github.com/vllm-project/vllm/pull/73517)
+  removed `gptq_gemm` and `ExllamaLinearKernel`, superseding #67705.
+- **cwen:** Merged AVX-512 Q6_K PRs [#1](https://github.com/maci0/cwen/pull/1)
+  and [#2](https://github.com/maci0/cwen/pull/2) add single-column and B=2..8
+  kernels. Open [#21](https://github.com/maci0/cwen/pull/21) covers every
+  B=9..16 in `bench_spec` with independent GEMV checks; it does not change
+  production kernels.
+
+## Current public work
+
+**Vadim:** Open vLLM [#75749](https://github.com/vllm-project/vllm/pull/75749)
+adds reproducible correctness packets and independent read-only agent review.
+Published validation includes a fixed FP8 workflow, 99 review-tool tests, and
+a planted-defect run that reaches the intended assertion.
 
 ## Selected repositories
 
@@ -31,6 +46,12 @@ Fused W4A16/MXFP4 GEMM and KV-cache attention with FP64 oracle gates. W4A16
 SIMT reaches up to 8.25x at M=1 against two-pass dequantization plus cuBLAS;
 the 0.44x M=64 loss stays published. Not Marlin-class SOTA.
 [Raw timings and machine metadata](https://github.com/FireHorseAutumn/w4a16-dequant-gemm/blob/38795e35fb46ac3bd7f97e29a7f0789165d626c2/data/w4a16_fused_bench.json).
+
+The repository also includes [A0 quantized dataflow and multi-chip models](https://github.com/FireHorseAutumn/w4a16-dequant-gemm/tree/3175f5cb01278eaa432b311639784b0b311d52a6/research/a0_dataflow):
+exact one-/two-device MXFP4 execution, an independent rational oracle,
+deterministic collectives, and QEMU user-mode host integration. Twenty-nine
+focused tests pass. Arithmetic timing and hardware performance are outside the
+model's claims.
 
 ### [nanosheet-cmg-bridge-public](https://github.com/FireHorseAutumn/nanosheet-cmg-bridge-public)
 
