@@ -1,6 +1,6 @@
 # Ian George
 
-C++/CUDA systems engineer working on LLM inference, CPU/GPU numerical kernels,
+Systems engineer working on LLM inference, CPU/GPU numerical kernels,
 and chip simulation. Current work includes exact multi-chip functional models,
 QEMU user-mode host integration, and upstream vLLM and cwen contributions.
 Independent oracles and reproducible win/loss evidence gate the claims.
